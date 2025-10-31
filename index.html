@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Music Player</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="music-player">
+        
+        <!-- --- NEW HEADER --- -->
+        <div class="player-header">
+            <!-- Added SVG Logo -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="madvibe-logo">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+            <h2>Madvibe</h2>
+        </div>
+        <!-- --- END NEW HEADER --- -->
+        
+        <!-- Audio player element (hidden) -->
+        <audio id="audio-player"></audio>
+        
+        <div class="main-controls">
+            <div class="song-info">
+                <span id="song-title">No song selected</span>
+                <!-- --- ADDED Seek Bar --- -->
+                <input type="range" id="seek-bar" value="0" step="1">
+                <!-- --- END ADDED --- -->
+                <div class="time-display">
+                    <span id="current-time">0:00</span> / <span id="duration">0:00</span>
+                </div>
+            </div>
+            
+            <div class="playback-controls">
+                <!-- --- MODIFIED Import Button --- -->
+                <button id="import-btn-label" onclick="document.getElementById('import-file').click()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px; margin-right: 5px;">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    Import
+                </button>
+                <input type="file" id="import-file" accept="audio/*" multiple>
+                <!-- --- END MODIFIED --- -->
+                <button id="play-pause-btn">Play</button>
+                <button id="mute-btn">Mute</button>
+                <button id="loop-btn">Loop</button>
+
+                <!-- --- NEW FX DROPDOWN --- -->
+                <div class="fx-dropdown">
+                    <button id="fx-btn">Sound FX</button>
+                    <div id="fx-list" class="fx-dropdown-content">
+                        <a href="#" data-fx="none">None</a>
+                        <a href="#" data-fx="hall">Hall Reverb – Big hall sound</a>
+                        <a href="#" data-fx="room">Room Reverb – Small room echo</a>
+                        <a href="#" data-fx="plate">Plate Reverb – Studio-style smooth</a>
+                        <a href="#" data-fx="delay">Delay / Echo – Repeating sound</a>
+                        <a href="#" data-fx="reverb-delay">Reverb + Delay – Mix of both</a>
+                        <a href="#" data-fx="chorus">Chorus – Thickens the sound</a>
+                        <a href="#" data-fx="flanger">Flanger – Wavy / jet-like effect</a>
+                        <a href="#" data-fx="tremolo">Tremolo – Volume up-down pulse</a>
+                        <a href="#" data-fx="gated">Gated Reverb – Short, punchy reverb</a>
+                        <a href="#" data-fx="vocal-echo">Vocal Echo – Clean vocal-focused</a>
+                        <a href="#" data-fx="stadium">Ambient / Stadium – Large space</a>
+                        <a href="#" data-fx="reverse">Reverse Reverb – Creative FX</a>
+                    </div>
+                </div>
+                <!-- --- END NEW FX DROPDOWN --- -->
+
+                <!-- --- REMOVED FILTER BUTTONS --- -->
+                <!-- The "Vocal" and "BGM" buttons have been removed -->
+                <!-- --- END REMOVED FILTER BUTTONS --- -->
+            </div>
+        </div>
+
+        <div class="equalizer-panel">
+            <h3>Graphic Equalizer</h3>
+            <div class="eq-slider">
+                <label>Gain</label>
+                <input type="range" id="gain" min="-12" max="12" value="0" step="1">
+            </div>
+            <div class="eq-slider">
+                <label>60Hz</label>
+                <input type="range" id="low" min="-12" max="12" value="0" step="1">
+            </div>
+            <div class="eq-slider">
+                <label>250Hz</label>
+                <input type="range" id="low-mid" min="-12" max="12" value="0" step="1">
+            </div>
+            <div class="eq-slider">
+                <label>1kHz</label>
+                <input type="range" id="mid" min="-12" max="12" value="0" step="1">
+            </div>
+            <div class="eq-slider">
+                <label>4kHz</label>
+                <input type="range" id="high-mid" min="-12" max="12" value="0" step="1">
+            </div>
+            <div class="eq-slider">
+                <label>10kHz</label>
+                <input type="range" id="high" min="-12" max="12" value="0" step="1">
+            </div>
+            <!-- --- NEW 16kHz SLIDER --- -->
+            <div class="eq-slider">
+                <label>16kHz</label>
+                <input type="range" id="super-high" min="-12" max="12" value="0" step="1">
+            </div>
+            <!-- --- END NEW 16kHz SLIDER --- -->
+        </div>
+
+        <div class="playlist-panel">
+            <input type="search" id="search-bar" placeholder="Search playlist...">
+            <ul id="playlist">
+                <!-- Playlist items will be added here by JS -->
+            </ul>
+        </div>
+        
+        <!-- --- NEW FOOTER --- -->
+        <div class="player-footer">
+            <!-- Added image placeholder -->
+            <img src="Assets\madhav.jpeg" alt="Developer" class="dev-profile-img">
+            <span>&copy; Developed by Mr. Madhavaraj</span>
+        </div>
+        <!-- --- END NEW FOOTER --- -->
+        
+    </div>
+
+    <!-- 
+      JavaScript logic link is now the HTML file 
+    -->
+    <script src="vibescript.js"></script>
+</body>
+</html>
+
+
+

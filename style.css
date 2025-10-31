@@ -1,0 +1,337 @@
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* --- NEW: Hide the actual file input --- */
+        #import-file {
+            display: none;
+        }
+        /* --- END NEW --- */
+
+        .music-player {
+            width: 100%;
+            max-width: 800px;
+            background-color: #f4f8ff; /* Light blue background */
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 86, 179, 0.1);
+            overflow: hidden;
+            border: 1px solid #cce0ff;
+        }
+
+        .main-controls {
+            padding: 20px;
+            background-color: #e6f0ff;
+        }
+
+        .song-info {
+            margin-bottom: 15px;
+        }
+
+        #song-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #0056b3;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .time-display {
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        /* --- NEW SEEK BAR STYLE --- */
+        #seek-bar {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #cce0ff;
+            outline: none;
+            border-radius: 3px;
+        }
+        
+        #seek-bar::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #007bff;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        #seek-bar::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: #007bff;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+        /* --- END NEW SEEK BAR STYLE --- */
+
+        .playback-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: #007bff; /* Primary blue */
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3; /* Darker blue */
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        /* --- NEW: Modern Import Button Style --- */
+        #import-btn-label {
+            background-color: #28a745; /* Green */
+        }
+        #import-btn-label:hover {
+            background-color: #218838; /* Darker Green */
+        }
+        /* --- END NEW --- */
+
+        /* --- NEW: Filter Button Styles --- */
+        #vocal-filter-btn, #bgm-filter-btn {
+            background-color: #6f42c1; /* Purple */
+        }
+        #vocal-filter-btn:hover, #bgm-filter-btn:hover {
+            background-color: #5a32a3; /* Darker Purple */
+        }
+
+        #vocal-filter-btn.active, #bgm-filter-btn.active {
+            background-color: #5a32a3; /* Darker Purple */
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+        /* --- END NEW --- */
+
+        /* --- NEW: FX Dropdown Styles --- */
+        .fx-dropdown {
+            position: relative; /* Container for the absolute-positioned menu */
+            display: inline-block;
+        }
+
+        #fx-btn {
+            background-color: #fd7e14; /* Orange */
+            width: 130px; /* Fixed width to hold text like "FX: Hall Reverb" */
+            text-align: left;
+            padding-right: 30px; /* Space for the arrow */
+            position: relative;
+        }
+        #fx-btn:hover {
+            background-color: #e66900; /* Darker Orange */
+        }
+
+        /* Arrow on the button */
+        #fx-btn::after {
+            content: '▼'; /* --- CHANGED to down arrow --- */
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 10px;
+        }
+
+        .fx-dropdown-content {
+            display: none; /* Hidden by default */
+            position: absolute;
+            top: 100%; /* --- CHANGED: Opens downwards now --- */
+            left: 0;
+            background-color: #ffffff;
+            border: 1px solid #cce0ff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            min-width: 240px; /* Wider for effect names */
+            z-index: 10;
+            max-height: 450px; /* Allow scrolling for long lists -- INCREASED */
+            overflow-y: auto;
+        }
+
+        .fx-dropdown-content a {
+            color: #333;
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .fx-dropdown-content a:hover {
+            background-color: #f4f8ff;
+        }
+        
+        /* This class is added by JS to show the menu */
+        .fx-dropdown-content.show {
+            display: block;
+        }
+        /* --- END NEW FX STYLES --- */
+
+        /* --- REMOVED: Filter Button Styles --- */
+        /* The styles for #vocal-filter-btn and #bgm-filter-btn have been removed */
+        /* --- END REMOVED --- */
+
+        /* --- NEW HEADER STYLE --- */
+        .player-header {
+            background: linear-gradient(to right, #007bff, #0056b3);
+            color: white;
+            padding: 15px 20px;
+            display: flex; /* Changed */
+            align-items: center; /* Added */
+            gap: 10px; /* Added */
+        }
+
+        /* --- NEW LOGO STYLE --- */
+        .madvibe-logo {
+            width: 28px;
+            height: 28px;
+            stroke: white;
+            stroke-width: 2;
+            fill: none;
+        }
+        /* --- END NEW LOGO STYLE --- */
+
+        .player-header h2 {
+            margin: 0;
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        /* --- END NEW HEADER STYLE --- */
+
+        .equalizer-panel {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            padding: 25px 20px;
+            background-color: #fff;
+            border-top: 1px solid #cce0ff;
+            border-bottom: 1px solid #cce0ff;
+            gap: 15px;
+        }
+        
+        .equalizer-panel h3 {
+            width: 100%;
+            text-align: center;
+            margin: 0 0 15px 0;
+            color: #0056b3;
+        }
+
+        .eq-slider {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            min-width: 50px;
+        }
+
+        .eq-slider label {
+            font-size: 0.8em;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .eq-slider input[type="range"] {
+            /* Styles to make sliders vertical */
+            writing-mode: bt-lr; /* IE */
+            -webkit-appearance: slider-vertical; /* WebKit */
+            width: 8px;
+            height: 100px;
+            padding: 0 5px;
+            cursor: pointer;
+        }
+
+        .playlist-panel {
+            padding: 20px;
+        }
+
+        #search-bar {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box; /* Fixes width issue */
+            border: 1px solid #cce0ff;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 1em;
+        }
+
+        #playlist {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #e6f0ff;
+            border-radius: 8px;
+        }
+
+        #playlist li {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e6f0ff;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        #playlist li:last-child {
+            border-bottom: none;
+        }
+
+        #playlist li:hover {
+            background-color: #e6f0ff;
+        }
+
+        #playlist li.active {
+            background-color: #cce0ff;
+            font-weight: 600;
+            color: #0056b3;
+        }
+
+        /* --- NEW FOOTER STYLE --- */
+        .player-footer {
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 0.8em;
+            color: #777;
+            background-color: #f4f8ff;
+            border-top: 1px solid #e6f0ff;
+            display: flex; /* Added */
+            align-items: center; /* Added */
+            justify-content: center; /* Added */
+            gap: 10px; /* Added */
+        }
+
+        .dev-profile-img {
+          width: 48px;
+          height: 48px;
+          border-radius: 50%; /* Makes it circular */
+          border: 2px solid #cce0ff; /* Adds a nice border */
+        }
+        /* --- END NEW FOOTER STYLE --- */
